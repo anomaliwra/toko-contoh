@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOKO CONTOH</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">TOKO CONTOH</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#produk">Produk</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+
+        <button class="cart-btn" onclick="openCart()">
+    🛒 Keranjang <span id="cart-count">0</span>
+    </button>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="small-title">SELAMAT DATANG DI</p>
+
+            <h1>TOKO CONTOH</h1>
+
+            <p>
+                Temukan berbagai produk pilihan dengan
+                harga terbaik.
+            </p>
+
+            <a href="#produk" class="shop-btn">
+                Belanja Sekarang
+            </a>
+        </div>
+    </section>
+
+
+    <!-- PRODUK -->
+    <section class="products" id="produk">
+
+        <h2>Produk Terbaru</h2>
+
+        <p class="section-description">
+            Pilih produk yang kamu inginkan
+        </p>
+
+        <div class="product-tools">
+
+    <input
+        type="text"
+        id="search-input"
+        placeholder="🔍 Cari produk..."
+        oninput="filterProducts()"
+    >
+
+    <select
+        id="category-filter"
+        onchange="filterProducts()"
+    >
+        <option value="all">Semua Kategori</option>
+        <option value="Elektronik">Elektronik</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Aksesoris">Aksesoris</option>
+    </select>
+
+</div>
+
+        <div class="product-container">
+
+    <div
+    class="product-card"
+    data-name="Headset Gaming"
+    data-category="Elektronik"
+    onclick="openProductDetail(this)"
+>
+        <div class="product-image">
+            <img src="https://picsum.photos/500/500?random=1" alt="Produk 1">
+        </div>
+
+        <div class="product-info">
+            <span class="category">Elektronik</span>
+            <h3>Headset Gaming</h3>
+            <p class="price">Rp150.000</p>
+
+            <button onclick="event.stopPropagation(); addToCart('Headset Gaming', 150000)">
+                + Keranjang
+            </button>
+        </div>
+    </div>
+
+
+    <div
+    class="product-card"
+    data-name="Sepatu Casual"
+    data-category="Fashion"
+    onclick="openProductDetail(this)"
+>
+        <div class="product-image">
+            <img src="https://picsum.photos/500/500?random=2" alt="Produk 2">
+        </div>
+
+        <div class="product-info">
+            <span class="category">Fashion</span>
+            <h3>Sepatu Casual</h3>
+            <p class="price">Rp250.000</p>
+
+            <button onclick="event.stopPropagation(); addToCart('Sepatu Casual', 250000)">
+                + Keranjang
+            </button>
+        </div>
+    </div>
+
+
+    <div
+    class="product-card"
+    data-name="Jam Tangan"
+    data-category="Aksesoris"
+    onclick="openProductDetail(this)"
+>
+        <div class="product-image">
+            <img src="https://picsum.photos/500/500?random=3" alt="Produk 3">
+        </div>
+
+        <div class="product-info">
+            <span class="category">Aksesoris</span>
+            <h3>Jam Tangan</h3>
+            <p class="price">Rp200.000</p>
+
+            <button onclick="event.stopPropagation(); addToCart('Jam Tangan', 200000)">
+                + Keranjang
+            </button>
+        </div>
+    </div>
+
+
+    <div
+    class="product-card"
+    data-name="Keyboard Gaming"
+    data-category="Elektronik"
+    onclick="openProductDetail(this)"
+>
+        <div class="product-image">
+            <img src="https://picsum.photos/500/500?random=4" alt="Produk 4">
+        </div>
+
+        <div class="product-info">
+            <span class="category">Elektronik</span>
+            <h3>Keyboard Gaming</h3>
+            <p class="price">Rp300.000</p>
+
+            <button onclick="event.stopPropagation(); addToCart('Keyboard Gaming', 300000)">
+                + Keranjang
+            </button>
+        </div>
+    </div>
+
+</div>
+
+
+    </section>
+
+
+    <!-- TENTANG -->
+    <section class="about" id="tentang">
+
+        <h2>Tentang Toko</h2>
+
+        <p>
+            TOKO CONTOH adalah website toko online sederhana
+            yang menyediakan berbagai produk pilihan.
+        </p>
+
+    </section>
+
+
+    <!-- KONTAK -->
+    <section class="contact" id="kontak">
+
+        <h2>Hubungi Kami</h2>
+
+        <p>
+            Jika ada pertanyaan mengenai produk,
+            silakan hubungi kami.
+        </p>
+
+        <button onclick="contactAdmin()">
+            Hubungi Admin
+        </button>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 TOKO CONTOH. Semua Hak Dilindungi.</p>
+    </footer>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cart-panel">
+
+    <div class="cart-header">
+        <h2>Keranjang Belanja</h2>
+
+        <button class="close-cart" onclick="closeCart()">
+            ✕
+        </button>
+    </div>
+
+    <div class="cart-items" id="cart-items">
+        <p class="empty-cart">
+            Keranjang masih kosong.
+        </p>
+    </div>
+
+    <div class="cart-footer">
+
+        <div class="total">
+            <span>Total:</span>
+            <strong id="cart-total">Rp0</strong>
+        </div>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Checkout
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PRODUCT DETAIL -->
+<div class="product-detail-overlay" id="product-detail-overlay"
+    onclick="closeProductDetail()">
+</div>
+
+<div class="product-detail" id="product-detail">
+
+    <button
+        class="detail-close"
+        onclick="closeProductDetail()">
+        ✕
+    </button>
+
+    <div class="detail-image">
+        <img id="detail-image" src="" alt="Produk">
+    </div>
+
+    <div class="detail-content">
+
+        <span class="detail-category" id="detail-category">
+            KATEGORI
+        </span>
+
+        <h2 id="detail-name">
+            Nama Produk
+        </h2>
+
+        <p class="detail-price" id="detail-price">
+            Rp0
+        </p>
+
+        <p class="detail-description" id="detail-description">
+            Deskripsi produk.
+        </p>
+
+        <p class="stock">
+            Stok tersedia: <strong id="detail-stock">10</strong>
+        </p>
+
+        <div class="quantity-box">
+
+            <button onclick="changeQuantity(-1)">
+                −
+            </button>
+
+            <span id="detail-quantity">1</span>
+
+            <button onclick="changeQuantity(1)">
+                +
+            </button>
+
+        </div>
+
+        <button
+            class="detail-cart-btn"
+            onclick="addDetailToCart()">
+
+            🛒 Tambahkan ke Keranjang
+
+        </button>
+
+    </div>
+
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
